@@ -48,6 +48,15 @@
   # Build aarch64 Raspberry Pi images on this x86_64 host.
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
+  # Keep this remote host reachable over Tailscale regardless of GNOME idle
+  # settings or which user is logged in. Display blanking remains available.
+  systemd.sleep.settings.Sleep = {
+    AllowSuspend = false;
+    AllowHibernation = false;
+    AllowHybridSleep = false;
+    AllowSuspendThenHibernate = false;
+  };
+
   # FHS
   programs.nix-ld.enable = true;
 
