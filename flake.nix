@@ -127,24 +127,12 @@
         imports = [ ./modules/shared/config/atuin/threads.nix ];
       };
 
-      # Reusable host-specific Pi/XMPP bridge. Consumers configure the domain,
-      # encrypted account file, and whether the local registration helper is
-      # appropriate for that host.
-      homeModules.pi-msg = {
-        _module.args.piMsgInputs = inputs;
-        imports = [
-          agenix.homeManagerModules.default
-          ./modules/shared/config/pi-msg/pi-msg.nix
-        ];
-      };
-
       # Complete Oppy profile exported for Neusis and standalone Home Manager.
       # Keep host-specific secrets and services here so both consumers evaluate
       # the same module rather than maintaining parallel wiring.
       homeModules."amunoz-oppy" = {
         imports = [
           outputs.homeModules.amunoz
-          outputs.homeModules.pi-msg
           ./modules/shared/config/hindsight/server.nix
           ./homes/amunoz/oppy-ssh.nix
           ./homes/amunoz/atuin-server-sync.nix
@@ -163,13 +151,6 @@
           symlink = false;
         };
 
-        services.pi-msg = {
-          enable = true;
-          domain = "ix.tail5e510f.ts.net";
-          botUsername = "pi-oppy";
-          secretFile = ./secrets/pi-msg-oppy-ix.age;
-          registrationSshHost = "ix.tail5e510f.ts.net";
-        };
       };
 
       # packages = forEachSystem (pkgs: import ./pkgs {inherit pkgs;});
@@ -247,16 +228,7 @@
             extraSpecialArgs = { inherit inputs outputs; };
             modules = [
               outputs.homeModules.amunoz
-              outputs.homeModules.pi-msg
               ./modules/shared/config/syncthing/sync.nix
-              {
-                services.pi-msg = {
-                  enable = true;
-                  domain = "ix.tail5e510f.ts.net";
-                  secretFile = ./secrets/pi-msg-moby-ix.age;
-                  registrationSshHost = "ix.tail5e510f.ts.net";
-                };
-              }
             ];
           };
 

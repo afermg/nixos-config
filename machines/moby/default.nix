@@ -28,7 +28,6 @@
     ./boot.nix
     # Moby's former Overleaf module is intentionally not imported. Its frozen
     # setup and the active Oppy/Karkinos links are in ./OVERLEAF_ARCHIVE.md.
-    # The pi-msg XMPP relay moved to ix; keep ./ejabberd.nix as rollback only.
     ./marimohub-connector.nix
     ./hindsight.nix
     # ./marimohub.nix # Disabled independently; review its module before enabling.
@@ -316,16 +315,9 @@
     imports = [
       # ../../modules/nixos/home-manager.nix;
       outputs.homeModules.amunoz
-      outputs.homeModules.pi-msg
       ../../modules/shared/config/syncthing/sync.nix
     ];
 
-    services.pi-msg = {
-      enable = true;
-      domain = "ix.tail5e510f.ts.net";
-      secretFile = ../../secrets/pi-msg-moby-ix.age;
-      registrationSshHost = "ix.tail5e510f.ts.net";
-    };
   };
 
   home-manager.users.hhakem = {
