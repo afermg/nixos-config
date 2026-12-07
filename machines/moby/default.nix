@@ -48,6 +48,15 @@
   # Build aarch64 Raspberry Pi images on this x86_64 host.
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
+  # Keep this remote host reachable over Tailscale regardless of GNOME idle
+  # settings or which user is logged in. Display blanking remains available.
+  systemd.sleep.settings.Sleep = {
+    AllowSuspend = false;
+    AllowHibernation = false;
+    AllowHybridSleep = false;
+    AllowSuspendThenHibernate = false;
+  };
+
   # FHS
   programs.nix-ld.enable = true;
 
@@ -155,6 +164,8 @@
   };
 
   nix.settings = {
+    substituters = [ "https://cache.flox.dev?priority=50" ];
+    trusted-public-keys = [ "flox-cache-public-1:7F4OyH7ZCnFhcze3fJdfyXYLQw/aV7GEed86nQ7IsOs=" ];
     # Enable flakes and new 'nix' command
     experimental-features = [
       "nix-command"
@@ -290,6 +301,7 @@
   # USER HOMES
   # home-manager.users.amunoz = import ../../modules/nixos/home-manager.nix;
   home-manager.users.amunoz = {
+    _module.args.includeZotero = false;
     dconf.settings = {
       "org/gnome/shell".favorite-apps = [
         "firefox.desktop"
