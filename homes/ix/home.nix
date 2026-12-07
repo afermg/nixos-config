@@ -3,14 +3,12 @@
 { inputs, ... }:
 {
   _module.args = {
-    piMsgInputs = inputs;
     amunozInputs = inputs;
   };
 
   imports = [
     inputs.agenix.homeManagerModules.default
     ../../modules/shared/config/email/rbw.nix
-    ../../modules/shared/config/pi-msg/pi-msg.nix
     ./applications.nix
     ./ssh.nix
   ];
@@ -50,12 +48,4 @@
 
   age.identityPaths = [ "/home/amunoz/.ssh/id_ed25519_github_ix" ];
 
-  services.pi-msg = {
-    enable = true;
-    domain = "ix.tail5e510f.ts.net";
-    botUsername = "ix";
-    secretFile = ../../secrets/pi-msg-ix.age;
-    registerLocalAccounts = true;
-    requireAccountsReadyMarker = true;
-  };
 }
