@@ -82,7 +82,7 @@ received through Syncthing and decrypted/integrity-checked on Oppy. A historical
 multi-GB archive backlog is a separate transfer: a connected peer or one verified
 snapshot does **not** mean the whole folder or all other mesh peers are up to date.
 Other receivers still need live identity/acceptance checks and activation.
-See [the measurement backup and restore notes](../machines/ix/HOME_ASSISTANT_BACKUP.md).
+See `HOME_ASSISTANT_BACKUP.md` in `home-assistant-config`.
 
 Do not rely on changes made only in the web interface. In particular,
 `overrideFolders = true` and `overrideDevices = true` on `moby` cause the Nix

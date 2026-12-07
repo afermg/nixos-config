@@ -176,6 +176,21 @@
         "type": "github"
       }
     },
+    "home-assistant-config": {
+      "locked": {
+        "lastModified": 1796678094,
+        "narHash": "sha256-klL2KnpMK1mOF4wQPlTMJ85RMl8PxnsClOyHabOxAUQ=",
+        "owner": "afermg",
+        "repo": "home-assistant-config",
+        "rev": "946efb21ed282f8bbe2d1683c62072435f366f59",
+        "type": "github"
+      },
+      "original": {
+        "owner": "afermg",
+        "repo": "home-assistant-config",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -422,6 +437,7 @@
         "emacs-overlay": "emacs-overlay",
         "flake-utils": "flake-utils",
         "hardware": "hardware",
+        "home-assistant-config": "home-assistant-config",
         "home-manager": "home-manager_2",
         "homebrew-bundle": "homebrew-bundle",
         "homebrew-cask": "homebrew-cask",

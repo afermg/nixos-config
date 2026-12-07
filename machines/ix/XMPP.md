@@ -62,4 +62,4 @@ Private repair/build/activation evidence on Oppy:
 `~/.local/state/ix-xmpp-repair-20261008/`.
 
 The subsequent room-specific manual-ownership and brightness-slider update is
-documented in [LIGHTING.md](LIGHTING.md). It preserves the XMPP service and policy.
+documented in `LIGHTING.md` in `home-assistant-config`. It preserves the XMPP service and policy.

@@ -219,7 +219,7 @@ settings.
 
 ### ALPSTUGA clock and electrical measurements
 
-[MATTER_TIME_SYNC.md](MATTER_TIME_SYNC.md) documents the pinned ALPSTUGA clock
+`MATTER_TIME_SYNC.md` in `home-assistant-config` documents the pinned ALPSTUGA clock
 integration and its hourly, device-filtered synchronization.
 
 The Energy dashboard and History are enabled. The deployed Recorder policy
@@ -244,7 +244,7 @@ no history from before recording was enabled can be recovered.
 
 ### Lighting and cleaning
 
-[LIGHTING.md](LIGHTING.md) documents six white-spectrum lamps and four BILRESA
+`LIGHTING.md` in `home-assistant-config` documents six white-spectrum lamps and four BILRESA
 remotes:1/2 control bedroom only;3/4 control living+kitchen at equal brightness
 for lit lamps. Bathroom is independent. Manual adjustments select persistent
 Manual mode, which motion, vacancy timers and clock changes cannot override.
@@ -263,8 +263,8 @@ cycles Off→all Mid→all High→living-only Mid→living-only High→Off (kitc
 the two living-only presets);
 living/kitchen Full is100%, and the cross-group legacy scene is retired.
 
-[ROBOROCK.md](ROBOROCK.md) describes the user-started whole-home vacuum-then-mop
-sequence and its completion checks. See [HOME_ASSISTANT_BACKUP.md](HOME_ASSISTANT_BACKUP.md)
+`ROBOROCK.md` in `home-assistant-config` describes the user-started whole-home vacuum-then-mop
+sequence and its completion checks. See `HOME_ASSISTANT_BACKUP.md` there
 for the proposed consistent/off-device backup design and outstanding approval.
 
 See [XMPP.md](XMPP.md) for XMPP recovery, bounded restarts and health checks.
@@ -289,7 +289,7 @@ and WebSockets to the unchanged `127.0.0.1:8123` backend. The firewall permits
 only IPv4 sources **and destinations** in `192.168.1.0/24` arriving on `end0`;
 this is not a global allowed-port rule or a trusted-interface exemption.
 Changing home subnets requires reviewing the explicit firewall rule in
-`machines/ix/services.nix`. The Mac tunnel remains unchanged.
+`services.nix` in `home-assistant-config`. The Mac tunnel remains unchanged.
 
 This endpoint is **HTTP, not HTTPS**: use only on trusted home LAN/Wi-Fi, retain
 HA authentication (prefer MFA), and never port-forward it from the Internet.

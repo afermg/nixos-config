@@ -48,6 +48,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    home-assistant-config.url = "github:afermg/home-assistant-config";
+
     hardware.url = "github:nixos/nixos-hardware";
 
     # firefox-addons = {

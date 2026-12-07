@@ -5,21 +5,19 @@
     inputs.home-manager.nixosModules.home-manager
     ../../modules/nixos/arm-emulation.nix
     ./backups.nix
-    ./measurement-backup.nix
     ./hardware.nix
     ./direct-boot.nix
     ./dns.nix
     ./ejabberd.nix
     # Hindsight runs on Oppy; keep model/DB/backup processing off ix.
-    ./services.nix
-    ./roborock-cleaning.nix
-    ./thread.nix
+    inputs.home-assistant-config.nixosModules.ix
   ];
 
   nixpkgs.hostPlatform = "aarch64-linux";
   networking.hostName = "ix";
   networking.useDHCP = true;
   networking.firewall.enable = true;
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 22000 ];
 
   services.openssh = {
     enable = true;
