@@ -21,9 +21,12 @@ HA's context-dependent resume-a-room behaviour.
 
 The next pass requires an observed running job plus a **new cleaning record**:
 its start must differ from the previous record and fall within this command's
-request/acknowledgement window (with30 seconds clock tolerance), start type2
-(app command), completion must be1, error0, clean type1
-(whole map), and finish reason one of the SDK's successful completion codes.
+request/acknowledgement window (with30 seconds clock tolerance), completion
+must be1, error0, clean type1 (whole map), and finish reason one of the SDK's
+successful completion codes. When the robot supplies a start type it must be2
+(app command); records from
+models that omit this optional SDK field are accepted because the observed run,
+new record and bounded start timestamp already tie it to this sequence's command.
 It must match the map, and the robot must report no unfinished job and return
 to charging. Docking for a recharge or mop wash is NOT completion. Progress100%
 alone is also NOT completion. A four-hour deadline applies to each pass, with

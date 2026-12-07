@@ -19,7 +19,7 @@ def completed(record, previous, requested, map_id, latest_start=None):
         isinstance(begin, (int, float)) and isinstance(end, (int, float))
         and requested - 30 <= begin <= (latest_start if latest_start is not None else requested + 30) and end > begin
         and record.get("complete") == 1 and record.get("error") == 0
-        and record.get("clean_type") == 1 and record.get("start_type") == 2
+        and record.get("clean_type") == 1 and record.get("start_type") in (None, 2)
         and record.get("finish_reason") in FINISHED
         and record.get("map_flag") in (None, map_id)
     )

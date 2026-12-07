@@ -21,8 +21,11 @@ def snapshot():
 class CompletionTests(unittest.TestCase):
     def test_only_new_successful_whole_home_record(self):
         self.assertTrue(engine.completed(record(),900,1000,0))
+        # Some Roborock models omit start_type from otherwise complete records.
+        # The observed run plus its tight timestamp window still ties it to our app_start.
+        self.assertTrue(engine.completed(record(start_type=None),900,1000,0))
         for field,values in {'begin':[900,969,1031,None], 'end':[1000,None], 'complete':[0,None],
-                'error':[1,None], 'clean_type':[2,3,None], 'finish_reason':[21,24,32,61,None], 'map_flag':[1], 'start_type':[1,3,None]}.items():
+                'error':[1,None], 'clean_type':[2,3,None], 'finish_reason':[21,24,32,61,None], 'map_flag':[1], 'start_type':[1,3]}.items():
             for value in values:
                 with self.subTest(field=field,value=value):
                     self.assertFalse(engine.completed(record(**{field:value}),900,1000,0))
