@@ -165,6 +165,29 @@ then search or resume. Resuming launches a native agent: it does **not** recreat
 T3 PR links, worktree bindings, schedules, or previews. Repository files,
 worktrees, credentials, and running processes are not transferred.
 
+## Standalone server cleanup
+
+Spirit and Karkinos import `homes/amunoz/atuin-standalone-server.nix`. It owns
+the local Atuin and MCP launchers and makes the daemon require only its socket.
+The existing key guard remains mandatory; ordering after agenix must not cause
+a daemon restart to start agenix or replace an existing shared encryption key.
+These two profiles exclude Zotero without changing the desktop profiles.
+
+When an older standalone Home Manager generation has unrelated configuration
+drift, deploy only the generated Atuin config, service, socket, launchers and
+their enablement links. Root these generated store outputs against garbage
+collection. Stage the Nix user profile separately, replacing `atuin-server-sync`
+with the pinned Atuin and MCP packages, and verify every unrelated profile entry
+is unchanged before switching. Keep rollback roots and key checksums. Remove
+the old bundle drop-in only with the replacement unit in place, then restart
+only Atuin and verify encrypted sync and MCP discovery.
+
+This targeted deployment is not a full Home Manager activation: leave its
+generation pointer unchanged and review the full profile separately before a
+future switch. Preserve Spirit's agenix identity and shared-key overrides until
+their replacement has been independently verified. Do not enable extra services
+or decrypt unrelated secrets as part of Atuin cleanup.
+
 ## Validation
 
 ```sh

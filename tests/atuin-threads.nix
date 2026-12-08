@@ -55,6 +55,36 @@ let
   failed = cfg: map (a: a.message) (builtins.filter (a: !a.assertion) cfg.assertions);
   hasLauncher = cfg: builtins.any (p: lib.getName p == "atuin-mcp") cfg.home.packages;
   checks = {
+    standaloneServersOwnLaunchers =
+      builtins.all
+        (
+          name:
+          let
+            c = flake.homeConfigurations.${name}.config;
+          in
+          c.home.file.".local/bin/atuin".source == lib.getExe c.programs.atuin.package
+          && lib.hasSuffix "/bin/atuin-mcp" c.home.file.".local/bin/atuin-mcp".source
+          && c.systemd.user.services.atuin-daemon.Unit.Requires == [ "atuin-daemon.socket" ]
+          && builtins.any (
+            cmd: lib.hasSuffix "-s /home/amunoz/.local/share/atuin/key" cmd
+          ) c.systemd.user.services.atuin-daemon.Service.ExecStartPre
+        )
+        [
+          "amunoz@spirit"
+          "amunoz@karkinos"
+        ];
+    standaloneServersExcludeZotero =
+      builtins.all
+        (
+          name:
+          !(builtins.any (
+            package: lib.getName package == "zotero"
+          ) flake.homeConfigurations.${name}.config.home.packages)
+        )
+        [
+          "amunoz@spirit"
+          "amunoz@karkinos"
+        ];
     disabledIsInert = !(disabled.programs.atuin.settings ? threads) && !(hasLauncher disabled);
     captureIsOptIn =
       ready.programs.atuin.settings.threads == {
