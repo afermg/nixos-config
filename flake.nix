@@ -245,8 +245,9 @@
             extraSpecialArgs = { inherit inputs outputs; };
             modules = [
               outputs.homeModules.amunoz
-              ./homes/amunoz/atuin-server-sync.nix
+              ./homes/amunoz/atuin-standalone-server.nix
               {
+                _module.args.includeZotero = false;
                 hindsightBackupSyncthing.enable = true;
                 ixBackupMesh.deviceName = "spirit";
                 age.identityPaths = [ "/home/amunoz/.config/agenix/spirit.agekey" ];
@@ -260,7 +261,8 @@
             extraSpecialArgs = { inherit inputs outputs; };
             modules = [
               outputs.homeModules.amunoz
-              ./homes/amunoz/atuin-server-sync.nix
+              ./homes/amunoz/atuin-standalone-server.nix
+              { _module.args.includeZotero = false; }
             ];
           };
 
