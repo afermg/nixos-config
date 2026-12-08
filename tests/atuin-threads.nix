@@ -55,6 +55,23 @@ let
   failed = cfg: map (a: a.message) (builtins.filter (a: !a.assertion) cfg.assertions);
   hasLauncher = cfg: builtins.any (p: lib.getName p == "atuin-mcp") cfg.home.packages;
   checks = {
+    standaloneHindsightImportsHaveSiblings =
+      builtins.all
+        (
+          name:
+          let
+            files = flake.homeConfigurations.${name}.config.home.file;
+            cli = toString files.".local/share/hindsight-client/hindsight-memory.mjs".source;
+            helper = toString files.".local/share/hindsight-client/hindsight.ts".source;
+          in
+          builtins.dirOf cli == builtins.dirOf helper
+          && builtins.baseNameOf cli == "hindsight-memory.mjs"
+          && builtins.baseNameOf helper == "hindsight.ts"
+        )
+        [
+          "amunoz@spirit"
+          "amunoz@karkinos"
+        ];
     spiritBackupUsesCurrentListener =
       flake.homeConfigurations."amunoz@spirit".config.services.syncthing.settings.options.listenAddresses
       == [ "tcp://spirit.tail27b080.ts.net:22000" ];
