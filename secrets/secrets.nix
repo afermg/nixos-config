@@ -4,6 +4,7 @@ let
   moby_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIClOuXVukvwqgE+UDxJShus+JGprTC8QIoc1G/Ege5KK";
   ix_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICbdw/pGo2apLsXS8l9ArrL8FhJ8zTYBDQPs9HokthgE";
   ix_host_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKY0holJSH6l/MeBPRWgzITfAVwT7dJESRBTP0pHjQA7";
+  spirit_key = "age13fxnk3v6au9j2nvhuquzjam75nawndy7raltrqznxpfra509uu5swmyahw";
   keys = [
     personal_key
     moby_key
@@ -21,7 +22,7 @@ in
   # the existing personal recovery identity. No fleet SSH private-key copying.
   "atuin-spirit.age".publicKeys = [
     personal_key
-    "age13fxnk3v6au9j2nvhuquzjam75nawndy7raltrqznxpfra509uu5swmyahw"
+    spirit_key
   ];
   "cloudflared-overleaf.age".publicKeys = keys;
   "cloudflared-marimohub.age".publicKeys = keys;
@@ -30,5 +31,5 @@ in
   "netrc-overleaf.age".publicKeys = keys;
   "org-gcal.age".publicKeys = keys;
   "hedgedoc-env.age".publicKeys = keys;
-  "hindsight-api-token.age".publicKeys = keys;
+  "hindsight-api-token.age".publicKeys = keys ++ [ spirit_key ];
 }

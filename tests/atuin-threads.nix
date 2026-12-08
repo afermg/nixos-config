@@ -55,6 +55,12 @@ let
   failed = cfg: map (a: a.message) (builtins.filter (a: !a.assertion) cfg.assertions);
   hasLauncher = cfg: builtins.any (p: lib.getName p == "atuin-mcp") cfg.home.packages;
   checks = {
+    spiritBackupUsesCurrentListener =
+      flake.homeConfigurations."amunoz@spirit".config.services.syncthing.settings.options.listenAddresses
+      == [ "tcp://spirit.tail27b080.ts.net:22000" ];
+    spiritCanDecryptHindsight =
+      builtins.elem "age13fxnk3v6au9j2nvhuquzjam75nawndy7raltrqznxpfra509uu5swmyahw"
+        (import ../secrets/secrets.nix)."hindsight-api-token.age".publicKeys;
     standaloneServersOwnLaunchers =
       builtins.all
         (
