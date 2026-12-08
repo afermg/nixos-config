@@ -250,6 +250,20 @@
                 _module.args.includeZotero = false;
                 hindsightBackupSyncthing.enable = true;
                 ixBackupMesh.deviceName = "spirit";
+                services.syncthing.settings = {
+                  options.listenAddresses = lib.mkForce [ "tcp://spirit.tail27b080.ts.net:22000" ];
+                  devices =
+                    lib.mapAttrs
+                      (_: host: {
+                        addresses = lib.mkForce [ "tcp://${host}.tail27b080.ts.net:22000" ];
+                      })
+                      {
+                        ix = "ix";
+                        moby = "moby";
+                        oppy = "oppy";
+                        darwin002 = "wm9e9-3f5";
+                      };
+                };
                 age.identityPaths = [ "/home/amunoz/.config/agenix/spirit.agekey" ];
                 age.secrets.atuin.file = lib.mkForce ./secrets/atuin-spirit.age;
               }
