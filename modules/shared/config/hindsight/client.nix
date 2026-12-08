@@ -23,8 +23,8 @@ in
   };
 
   home.file = {
-    ".local/share/hindsight-client/hindsight.ts" = { source = ./hindsight.ts; force = true; };
-    ".local/share/hindsight-client/hindsight-memory.mjs" = { source = ./hindsight-memory.mjs; force = true; };
+    ".local/share/hindsight-client/hindsight.ts" = { source = "${./.}/hindsight.ts"; force = true; };
+    ".local/share/hindsight-client/hindsight-memory.mjs" = { source = "${./.}/hindsight-memory.mjs"; force = true; };
     ".local/bin/hindsight-memory" = {
       executable = true;
       force = true;
